@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nubro Trader – Your Telegram Destination</title>
+<style>
+  :root{
+    --bg:#0a0f18; --text:#f2f5f7; --muted:#8c97a3; --lime:#bcff57; --line:#1c2430;
+    --card1:#1f3a2c; --card2:#111a22; --tg:#229ed9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:0 28px}
+  header{display:flex;align-items:center;gap:18px;padding:36px 0 0;flex-wrap:wrap}
+  .logo{width:56px;height:56px;border-radius:16px;background:var(--lime);color:#0a0f18;display:grid;place-items:center;font-weight:800;font-size:28px}
+  .brand{font-weight:800;font-size:24px;letter-spacing:.2px}
+  .tag{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.3px;text-decoration:none}
+  .eyebrow{display:flex;align-items:center;gap:12px;margin:90px 0 24px;color:var(--lime);font-weight:700;font-size:14px;letter-spacing:3px;text-transform:uppercase}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+  h1{font-size:clamp(52px,15vw,84px);line-height:.98;letter-spacing:-.05em;font-weight:800}
+  h1 em{font-style:normal;color:var(--lime)}
+  .lead{color:var(--muted);font-size:20px;margin:44px 0 32px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--lime);color:#0a0f18;font-weight:800;font-size:18px;text-transform:uppercase;text-decoration:none;border-radius:14px;padding:21px 16px;box-shadow:0 10px 50px rgba(188,255,87,.18);transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 60px rgba(188,255,87,.3)}
+  .btn.nolink{cursor:default}
+  .btn.nolink:hover{transform:none;box-shadow:0 10px 50px rgba(188,255,87,.18)}
+  .btn:focus-visible,.pill:focus-visible,.tg:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn svg{width:26px;height:26px;fill:#0a0f18}
+  .note{color:#5f6b78;font-size:15px;margin-top:20px}
+  .card{margin:80px 0 0;border:1px solid #27382f;border-radius:36px;padding:28px 28px 32px;background:linear-gradient(160deg,var(--card1),var(--card2))}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+  .pill{border:1px solid #3b5446;border-radius:999px;padding:10px 24px;color:var(--lime);text-decoration:none;letter-spacing:2px;white-space:nowrap}
+  .chart{position:relative;margin-top:28px;height:520px;border-bottom:1px solid #2f4538;
+    background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);
+    background-size:20% 25%;border:1px solid #ffffff0d}
+  .chart svg{position:absolute;inset:0;width:100%;height:100%}
+  .chart .label{position:absolute;left:30px;bottom:18px;color:var(--lime);font-size:18px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:20px}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px}
+  .card-foot h3{font-size:30px}
+  .card-foot p{color:var(--muted)}
+  .tg{width:62px;height:62px;border-radius:50%;background:var(--tg);display:grid;place-items:center}
+  .tg svg{width:32px;height:32px;fill:#fff}
+  hr{border:0;border-top:1px solid var(--line);margin:0}
+  .info{padding:60px 0}
+  .info strong{display:block;font-size:20px}
+  .info p{color:var(--muted);font-size:20px;margin-top:4px}
+  .info .tags{margin-top:34px;color:var(--muted);font-size:20px}
+  .cta{text-align:center;padding:90px 0 60px}
+  .cta .eyebrow{justify-content:center;margin:0 0 6px}
+  .cta h2{font-size:clamp(40px,11vw,56px);letter-spacing:-.04em;line-height:1.1}
+  .cta p{color:var(--muted);font-size:22px;margin:28px 0 36px}
+  footer{padding:50px 0 70px;color:var(--muted)}
+  footer .c{font-size:20px;text-transform:uppercase;margin-bottom:2px}
+  footer p{font-size:20px}
+  footer .risk{margin-top:36px;font-size:19px;color:#6b7683}
+  @media(max-width:420px){.chart{height:400px}.lead,.info p,.info .tags,.cta p{font-size:18px}.card-top{font-size:11px}}
+</style>
+
+<!-- Meta Pixel: replace YOUR_PIXEL_ID (2 places) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'YOUR_PIXEL_ID');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">N</div>
+    <span class="brand">NUBRO TRADER</span>
+    <span class="tag">Your Telegram destination ↗</span>
+  </header>
+
+  <main>
+    <div class="eyebrow"><span class="dot"></span>The Nubro Trader Channel</div>
+    <h1>Stay close<br>to the <em>market.</em></h1>
+    <p class="lead">Your next stop for trading-related content. Join Nubro Trader on Telegram and be part of the conversation.</p>
+
+    <!-- TODO: replace # with your real Telegram link, e.g. https://t.me/yourchannel -->
+    <a class="btn" id="join" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+      Join Telegram Channel ↗
+    </a>
+    <p class="note">Opens in Telegram &nbsp;·&nbsp; One tap to join</p>
+
+    <section class="card">
+      <div class="card-top">
+        <span>The Nubro Trader Channel</span>
+        <span class="pill">Telegram ↗</span>
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bcff57" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#bcff57" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 92 L8 85 L14 90 L23 71 L30 80 L38 64 L47 70 L57 58 L68 65 L76 43 L83 55 L91 50 L100 40 L100 100 L0 100Z" fill="url(#g)" />
+          <path d="M0 92 L8 85 L14 90 L23 71 L30 80 L38 64 L47 70 L57 58 L68 65 L76 43 L83 55 L91 50 L100 40" fill="none" stroke="#bcff57" stroke-width="1.1" vector-effect="non-scaling-stroke" style="stroke-width:3px" stroke-linejoin="round"/>
+        </svg>
+        <div class="label"><span class="dot"></span>Keep your eyes on the market</div>
+      </div>
+      <div class="card-foot">
+        <div><h3>Nubro Trader</h3><p>Find us on Telegram</p></div>
+        <div class="tg">
+          <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <strong>One channel. One destination.</strong>
+      <p>Keep Nubro Trader just a tap away.</p>
+      <div class="tags">Trading-related content &nbsp;/&nbsp; Telegram community</div>
+    </section>
+    <hr>
+
+    <section class="cta">
+      <div class="eyebrow"><span class="dot"></span>Ready when you are</div>
+      <h2>Let’s get you in.</h2>
+      <p>Open the channel on Telegram and join Nubro Trader today.</p>
+      <div class="btn nolink">
+        <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+        Join Nubro Trader ↗
+      </div>
+    </section>
+    <hr>
+  </main>
+
+  <footer>
+    <div class="c">© Nubro Trader</div>
+    <p>Connect on Telegram.</p>
+    <p class="risk">Trading involves risk and can result in losses. Content shared through the channel is not a guarantee of returns. Make your own informed decisions.</p>
+  </footer>
+</div>
+<script>
+  // Set your Telegram channel link once; all buttons update.
+  const TG_LINK = "https://t.me/+gqmU5G1mvO81MTI1";
+  document.querySelectorAll('a[target="_blank"]').forEach(a => a.href = TG_LINK);
+
+  // Meta Pixel: fire "Subscribe" when any Telegram button is clicked
+  document.getElementById('join').addEventListener('click', () => {
+    if (window.fbq) fbq('track', 'Subscribe');
+  });
+</script>
+</body>
+</html>
